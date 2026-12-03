@@ -48,8 +48,9 @@ jobs:
             echo "changed=false" >> "$GITHUB_OUTPUT"
             echo "No change in the data."
           else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            # Commit as the repository owner so automated refreshes do not add a bot to the contributors list.
+            git config user.name "${{ github.repository_owner }}"
+            git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
             git commit -m "Refresh planner data snapshot"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
